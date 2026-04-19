@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Instituto Aumigo de Livros{% endblock %}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="nav-container">
+        <a href="{{ url_for('index') }}" class="nav-logo">
+            <span class="logo-paw">🐾</span>
+            <div class="logo-text">
+                <span class="logo-main">Aumigo</span>
+                <span class="logo-sub">de Livros</span>
+            </div>
+        </a>
+        <button class="nav-toggle" onclick="toggleNav()">
+            <span></span><span></span><span></span>
+        </button>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="{{ url_for('index') }}" class="nav-link {% if request.endpoint == 'index' %}active{% endif %}">Início</a></li>
+            <li><a href="{{ url_for('loja') }}" class="nav-link {% if request.endpoint == 'loja' %}active{% endif %}">📚 Loja</a></li>
+            <li><a href="{{ url_for('blog') }}" class="nav-link {% if request.endpoint == 'blog' %}active{% endif %}">Blog</a></li>
+            <li><a href="{{ url_for('adocao') }}" class="nav-link {% if request.endpoint == 'adocao' %}active{% endif %}">Adoção</a></li>
+            <li><a href="{{ url_for('sobre') }}" class="nav-link {% if request.endpoint == 'sobre' %}active{% endif %}">Sobre</a></li>
+            <li><a href="https://instagram.com/lojaaumigodelivros" target="_blank" class="btn-nav">Comprar Livros</a></li>
+        </ul>
+    </div>
+</nav>
+
+<main>
+    {% block content %}{% endblock %}
+</main>
+
+<footer class="footer">
+    <div class="footer-container">
+        <div class="footer-brand">
+            <div class="footer-logo">🐾 Instituto Aumigo de Livros</div>
+            <p>Cada livro vendido financia um resgate.<br>Cada história lida salva uma vida.</p>
+            <div class="footer-social">
+                <a href="https://instagram.com/aumigodelivros" target="_blank" class="social-link">📷 @aumigodelivros</a>
+                <a href="https://instagram.com/lojaaumigodelivros" target="_blank" class="social-link">🛍️ @lojaaumigodelivros</a>
+            </div>
+        </div>
+        <div class="footer-links">
+            <h4>Navegação</h4>
+            <ul>
+                <li><a href="{{ url_for('loja') }}">Loja de Livros</a></li>
+                <li><a href="{{ url_for('blog') }}">Blog de Resgates</a></li>
+                <li><a href="{{ url_for('adocao') }}">Adoção</a></li>
+                <li><a href="{{ url_for('sobre') }}">Sobre o Instituto</a></li>
+                <li><a href="{{ url_for('contato') }}">Contato</a></li>
+            </ul>
+        </div>
+        <div class="footer-contact">
+            <h4>Contato</h4>
+            <p>📧 aumigodelivros@gmail.com</p>
+            <p>📍 Vitória / ES</p>
+            <p>💛 PIX: aumigodelivros@gmail.com</p>
+            <a href="{{ url_for('contato') }}" class="btn-footer">Fale Conosco</a>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>© 2025 Instituto Aumigo de Livros · Feito com ❤️ para os animais do ES · Vitória/ES</p>
+    </div>
+</footer>
+
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+{% block extra_js %}{% endblock %}
+</body>
+</html>

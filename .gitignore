@@ -1,0 +1,44 @@
+# Banco de dados SQLite
+instance/
+*.db
+*.sqlite
+*.sqlite3
+
+# Variáveis de ambiente — NUNCA commitar
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.mypy_cache/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Editores e IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# LibreOffice / Office
+.~lock.*
+~$*.docx
+~$*.xlsx
+
+# Notas pessoais e rascunhos
+web-pentest-notes.md
+
+# Claude Code
+.claude/
+
+# Sistema
+.DS_Store
+Thumbs.db

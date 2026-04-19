@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Admin — Instituto Aumigo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
+</head>
+<body>
+<div class="admin-login-page">
+    <div class="admin-login-card">
+        <div class="admin-login-logo">🐾 Instituto Aumigo</div>
+        <p class="admin-login-sub">Área administrativa</p>
+
+        {% if erro %}
+        <div class="admin-error">{{ erro }}</div>
+        {% endif %}
+
+        <form method="POST">
+            <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+            <div class="form-group">
+                <label for="senha">Senha</label>
+                <input type="password" id="senha" name="senha"
+                       placeholder="Digite a senha de admin" autofocus required>
+            </div>
+            <button type="submit" class="btn-primary btn-full" style="margin-top: 0.5rem;">
+                Entrar →
+            </button>
+        </form>
+
+        <p style="margin-top: 2rem; text-align: center; font-size: 0.8rem; color: var(--text-dim);">
+            <a href="{{ url_for('index') }}" style="color: var(--text-dim);">← Voltar ao site</a>
+        </p>
+    </div>
+</div>
+</body>
+</html>

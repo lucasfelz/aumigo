@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+{% block title %}Loja de Livros — Instituto Aumigo de Livros{% endblock %}
+{% block content %}
+
+<section class="page-hero">
+    <div class="page-hero-content">
+        <span class="section-tag">Loja</span>
+        <h1>📚 Livros disponíveis</h1>
+        <p>Enviamos para todo o Brasil via Correios (Registro Módico) ou Motoboy em Vitória/Vila Velha. Cada compra financia um resgate!</p>
+    </div>
+</section>
+
+<section class="loja-section">
+    <div class="section-container">
+        <div class="loja-info-banner">
+            <div class="info-item">
+                <span>🤖</span>
+                <div>
+                    <strong>Como comprar</strong>
+                    <p>Clique em "Quero!" e fale com nosso bot no Telegram. Atendimento rápido e reserva imediata!</p>
+                </div>
+            </div>
+            <div class="info-item">
+                <span>💳</span>
+                <div>
+                    <strong>Pagamento</strong>
+                    <p>Após reservar, efetue o pagamento em até 48h para validar a compra.</p>
+                </div>
+            </div>
+            <div class="info-item">
+                <span>🚚</span>
+                <div>
+                    <strong>Entrega</strong>
+                    <p>Motoboy em Vitória/VV ou Correios para todo o Brasil.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="filtros">
+            {% for cat in categorias %}
+            <a href="{{ url_for('loja', categoria=cat) }}" 
+               class="filtro-btn {% if cat == categoria_ativa %}ativo{% endif %}">
+                {{ cat }}
+            </a>
+            {% endfor %}
+        </div>
+
+        <div class="livros-grid livros-grid--large">
+            {% for livro in livros %}
+            <div class="livro-card livro-card--large">
+                <div class="livro-img-placeholder livro-img-placeholder--large">
+                    <span class="livro-emoji">📗</span>
+                    <div class="livro-categoria">{{ livro.categoria }}</div>
+                    {% if livro.destaque %}<div class="livro-badge">Destaque</div>{% endif %}
+                </div>
+                <div class="livro-info">
+                    <h3 class="livro-titulo">{{ livro.titulo }}</h3>
+                    <p class="livro-autor">{{ livro.autor }}</p>
+                    <div class="livro-footer">
+                        <span class="livro-preco">R$ {{ "%.2f"|format(livro.preco) }}</span>
+                        <a href="{{ telegram_bot }}" target="_blank" class="btn-comprar">
+                            Quero! 🐾
+                        </a>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+
+        <div class="loja-instagram-cta">
+            <div class="insta-cta-content">
+                <span class="insta-icon">📷</span>
+                <div>
+                    <h3>Veja todos os livros disponíveis</h3>
+                    <p>Seguindo nosso Instagram da loja você acompanha cada novo livro disponível em tempo real.</p>
+                </div>
+                <a href="https://instagram.com/lojaaumigodelivros" target="_blank" class="btn-primary">
+                    @lojaaumigodelivros
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

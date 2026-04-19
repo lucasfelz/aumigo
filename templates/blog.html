@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}Blog de Resgates — Instituto Aumigo de Livros{% endblock %}
+{% block content %}
+
+<section class="page-hero">
+    <div class="page-hero-content">
+        <span class="section-tag">Blog</span>
+        <h1>🐾 Histórias que salvam</h1>
+        <p>Acompanhe os resgates, adoções e o trabalho do Instituto. Cada história foi possível graças à venda de livros.</p>
+    </div>
+</section>
+
+<section class="blog-full">
+    <div class="section-container">
+        <div class="posts-grid posts-grid--full">
+            {% for post in posts %}
+            <article class="post-card post-card--{{ post.cor }} post-card--blog">
+                <div class="post-header">
+                    <div class="post-emoji post-emoji--large">{{ post.emoji }}</div>
+                    <div class="post-meta">
+                        <span class="post-categoria">{{ post.categoria }}</span>
+                        <span class="post-data">{{ post.data }}</span>
+                    </div>
+                </div>
+                <h2 class="post-titulo post-titulo--large">{{ post.titulo }}</h2>
+                <p class="post-resumo post-resumo--large">{{ post.resumo }}</p>
+                <div class="post-footer">
+                    <a href="https://instagram.com/aumigodelivros" target="_blank" class="btn-post">
+                        Ver no Instagram →
+                    </a>
+                </div>
+            </article>
+            {% endfor %}
+        </div>
+
+        <div class="blog-instagram-cta">
+            <div class="insta-cta-content">
+                <span class="insta-icon">📷</span>
+                <div>
+                    <h3>Acompanhe os resgates em tempo real</h3>
+                    <p>No nosso Instagram postamos diariamente sobre os animais que estamos cuidando, resgates emergenciais e histórias de adoção.</p>
+                </div>
+                <a href="https://instagram.com/aumigodelivros" target="_blank" class="btn-primary">
+                    Seguir @aumigodelivros
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

@@ -1,0 +1,96 @@
+{% extends "admin_base.html" %}
+{% block title %}Livros — Admin Aumigo{% endblock %}
+{% block content %}
+
+<div class="admin-page-header">
+    <h1 class="admin-page-title">📚 Acervo de Livros</h1>
+    <a href="{{ url_for('admin_novo') }}" class="btn-primary">+ Novo livro</a>
+</div>
+
+<div class="admin-table-wrap">
+    {% if livros %}
+    <table class="admin-table">
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>Título / Autor</th>
+                <th>Categoria</th>
+                <th>Preço</th>
+                <th>Destaque</th>
+                <th>Status</th>
+                <th>Ações</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for livro in livros %}
+            <tr>
+                <td class="admin-td-id">{{ livro.id }}</td>
+                <td>
+                    <div class="admin-livro-titulo">{{ livro.titulo }}</div>
+                    <div class="admin-livro-autor">{{ livro.autor }}</div>
+                </td>
+                <td><span class="badge badge--amarelo">{{ livro.categoria }}</span></td>
+                <td class="admin-preco">R$ {{ "%.2f"|format(livro.preco) }}</td>
+                <td>
+                    {% if livro.destaque %}
+                    <span class="badge badge--amarelo">Sim</span>
+                    {% else %}
+                    <span class="admin-dash">—</span>
+                    {% endif %}
+                </td>
+                <td>
+                    {% if livro.disponivel %}
+                    <span class="badge badge--verde">Disponível</span>
+                    {% else %}
+                    <span class="badge badge--cinza">Vendido</span>
+                    {% endif %}
+                </td>
+                <td>
+                    <div class="admin-actions">
+                        <a href="{{ url_for('admin_editar', id=livro.id) }}"
+                           class="btn-sm btn-edit">Editar</a>
+
+                        {# CSRF protege contra requisições forjadas de outros sites #}
+                        <form method="POST" action="{{ url_for('admin_vendido', id=livro.id) }}"
+                              style="display:inline;">
+                            <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+                            <button type="submit" class="btn-sm btn-toggle">
+                                {% if livro.disponivel %}Vender{% else %}Reativar{% endif %}
+                            </button>
+                        </form>
+
+                        {# data-titulo evita XSS: título fica em atributo HTML (escapado pelo Jinja2),
+                           lido por dataset no JS — confirm() exibe como texto simples, nunca como HTML #}
+                        <form method="POST" action="{{ url_for('admin_excluir', id=livro.id) }}"
+                              style="display:inline;"
+                              data-titulo="{{ livro.titulo }}"
+                              onsubmit="return confirm('Excluir: ' + this.dataset.titulo + '?')">
+                            <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+                            <button type="submit" class="btn-sm btn-danger">Excluir</button>
+                        </form>
+                    </div>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <div class="admin-empty">
+        <span>📚</span>
+        <p>Nenhum livro cadastrado ainda.</p>
+        <a href="{{ url_for('admin_novo') }}" class="btn-primary" style="margin-top:1.5rem; display:inline-flex;">
+            Cadastrar primeiro livro
+        </a>
+    </div>
+    {% endif %}
+</div>
+
+{% if livros %}
+<p class="admin-summary">
+    Total: <strong>{{ livros|length }}</strong> livro(s) &nbsp;·&nbsp;
+    Disponíveis: <strong>{{ livros|selectattr('disponivel')|list|length }}</strong> &nbsp;·&nbsp;
+    Vendidos: <strong>{{ livros|rejectattr('disponivel')|list|length }}</strong>
+</p>
+{% endif %}
+
+{% endblock %}

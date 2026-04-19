@@ -1,0 +1,166 @@
+{% extends "base.html" %}
+{% block title %}Instituto Aumigo de Livros — Leia e Salve Vidas{% endblock %}
+{% block content %}
+
+<!-- HERO -->
+<section class="hero">
+    <div class="hero-bg-pattern"></div>
+    <div class="hero-container">
+        <div class="hero-badge">
+            <span>🐾</span> Vitória / ES · Desde 2018
+        </div>
+        <h1 class="hero-title">
+            Cada livro<br>
+            <em>salva uma vida</em>
+        </h1>
+        <p class="hero-desc">
+            Compramos livros usados e revendemos online. 
+            Toda a renda vai direto para o resgate e cuidado 
+            de animais em situação de abandono no Espírito Santo.
+        </p>
+        <div class="hero-actions">
+            <a href="{{ url_for('loja') }}" class="btn-primary">📚 Ver Livros à Venda</a>
+            <a href="{{ url_for('blog') }}" class="btn-secondary">Ver Resgates</a>
+        </div>
+        <div class="hero-pix">
+            <span class="pix-label">Doe diretamente via PIX:</span>
+            <span class="pix-key">aumigodelivros@gmail.com</span>
+        </div>
+    </div>
+    <div class="hero-visual">
+        <div class="hero-card hero-card--1">
+            <span class="card-emoji">📖</span>
+            <span>Um livro doado</span>
+        </div>
+        <div class="hero-card hero-card--2">
+            <span class="card-emoji">➡️</span>
+        </div>
+        <div class="hero-card hero-card--3">
+            <span class="card-emoji">🐕</span>
+            <span>Uma vida salva</span>
+        </div>
+    </div>
+</section>
+
+<!-- STATS -->
+<section class="stats-section">
+    <div class="stats-container">
+        {% for s in stats %}
+        <div class="stat-item">
+            <span class="stat-emoji">{{ s.emoji }}</span>
+            <span class="stat-numero">{{ s.numero }}</span>
+            <span class="stat-label">{{ s.label }}</span>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+
+<!-- COMO FUNCIONA -->
+<section class="como-funciona">
+    <div class="section-container">
+        <div class="section-header">
+            <span class="section-tag">Como funciona</span>
+            <h2>Do livro ao resgate</h2>
+        </div>
+        <div class="steps-grid">
+            <div class="step-card">
+                <div class="step-number">01</div>
+                <div class="step-icon">📦</div>
+                <h3>Você doa livros</h3>
+                <p>Deixa livros usados em nossos pontos de coleta em Vitória e Vila Velha, ou envia pelos Correios.</p>
+            </div>
+            <div class="step-arrow">→</div>
+            <div class="step-card">
+                <div class="step-number">02</div>
+                <div class="step-icon">🏷️</div>
+                <h3>Nós vendemos</h3>
+                <p>Publicamos no Instagram com preço justo. Entregamos por Motoboy em VV/Vitória ou Correios para todo o Brasil.</p>
+            </div>
+            <div class="step-arrow">→</div>
+            <div class="step-card">
+                <div class="step-number">03</div>
+                <div class="step-icon">🐾</div>
+                <h3>Animal é salvo</h3>
+                <p>A renda custeia ração, veterinário, medicamentos e o acolhimento dos animais resgatados.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- LIVROS EM DESTAQUE -->
+<section class="livros-section">
+    <div class="section-container">
+        <div class="section-header">
+            <span class="section-tag">Loja</span>
+            <h2>Livros disponíveis</h2>
+            <p>Compre um livro e financie um resgate. Enviamos para todo o Brasil! 🇧🇷</p>
+        </div>
+        <div class="livros-grid">
+            {% for livro in livros_destaque %}
+            <div class="livro-card">
+                <div class="livro-img-placeholder">
+                    <span class="livro-emoji">📗</span>
+                    <div class="livro-categoria">{{ livro.categoria }}</div>
+                </div>
+                <div class="livro-info">
+                    <h3 class="livro-titulo">{{ livro.titulo }}</h3>
+                    <p class="livro-autor">{{ livro.autor }}</p>
+                    <div class="livro-footer">
+                        <span class="livro-preco">R$ {{ "%.2f"|format(livro.preco) }}</span>
+                        <a href="{{ telegram_bot }}" target="_blank" class="btn-comprar">Quero! 🐾</a>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        <div class="section-cta">
+            <a href="{{ url_for('loja') }}" class="btn-primary">Ver todos os livros →</a>
+        </div>
+    </div>
+</section>
+
+<!-- BLOG PREVIEW -->
+<section class="blog-section">
+    <div class="section-container">
+        <div class="section-header">
+            <span class="section-tag">Blog</span>
+            <h2>Histórias de resgate</h2>
+            <p>Cada animal tem uma história. Cada livro vendido faz parte dela.</p>
+        </div>
+        <div class="posts-grid">
+            {% for post in posts %}
+            <article class="post-card post-card--{{ post.cor }}">
+                <div class="post-emoji">{{ post.emoji }}</div>
+                <div class="post-categoria">{{ post.categoria }}</div>
+                <h3 class="post-titulo">{{ post.titulo }}</h3>
+                <p class="post-resumo">{{ post.resumo }}</p>
+                <div class="post-footer">
+                    <span class="post-data">{{ post.data }}</span>
+                    <a href="{{ url_for('blog') }}" class="post-link">Ler mais →</a>
+                </div>
+            </article>
+            {% endfor %}
+        </div>
+        <div class="section-cta">
+            <a href="{{ url_for('blog') }}" class="btn-secondary">Ver todas as histórias →</a>
+        </div>
+    </div>
+</section>
+
+<!-- CTA ADOÇÃO -->
+<section class="adocao-cta">
+    <div class="adocao-container">
+        <div class="adocao-text">
+            <h2>Quer adotar? 🐾</h2>
+            <p>Temos animais incríveis esperando por um lar cheio de amor. Saiba como iniciar o processo de adoção responsável.</p>
+            <a href="{{ url_for('adocao') }}" class="btn-primary">Conhecer animais para adoção</a>
+        </div>
+        <div class="adocao-animals">
+            <div class="animal-bubble">🐕</div>
+            <div class="animal-bubble animal-bubble--2">🐈</div>
+            <div class="animal-bubble animal-bubble--3">🐾</div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

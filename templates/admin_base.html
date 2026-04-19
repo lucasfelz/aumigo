@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Admin — Instituto Aumigo{% endblock %}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
+</head>
+<body>
+
+<nav class="admin-nav">
+    <div class="admin-nav-inner">
+        <a href="{{ url_for('admin_livros') }}" class="admin-brand">
+            🐾 <strong>Admin</strong><span>— Instituto Aumigo</span>
+        </a>
+        <div class="admin-nav-links">
+            <a href="{{ url_for('loja') }}" class="admin-nav-link" target="_blank">Ver loja ↗</a>
+            <form method="POST" action="{{ url_for('admin_logout') }}" style="display:inline;">
+                <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+                <button type="submit" class="admin-nav-link admin-nav-link--exit"
+                        style="background:none; border:none; cursor:pointer; font-family:inherit;">
+                    Sair
+                </button>
+            </form>
+        </div>
+    </div>
+</nav>
+
+<main class="admin-main">
+    {% with messages = get_flashed_messages(with_categories=True) %}
+    {% if messages %}
+    <div class="admin-flash-wrapper">
+        {% for cat, msg in messages %}
+        <div class="admin-flash admin-flash--{{ cat }}">{{ msg }}</div>
+        {% endfor %}
+    </div>
+    {% endif %}
+    {% endwith %}
+
+    {% block content %}{% endblock %}
+</main>
+
+</body>
+</html>
